@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survei Ketepatan Waktu Salat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1: Identitas -->
+        <div id="page1" class="page active">
+            <div class="card">
+                <h1><i class="fas fa-user"></i> Form Identitas</h1>
+                <p>Masukkan data Anda untuk memulai survei</p>
+                <form id="identitasForm">
+                    <div class="input-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="jenisKelamin">Jenis Kelamin</label>
+                        <select id="jenisKelamin" required>
+                            <option value="">Pilih...</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-arrow-right"></i> Mulai Survei
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Page 2: Survei -->
+        <div id="page2" class="page">
+            <div class="card">
+                <h1><i class="fas fa-clock"></i> Survei Waktu Salat</h1>
+                <p>Masukkan waktu Anda melaksanakan salat (format WIB)</p>
+                <div class="jadwal-acuan">
+                    <h3>Jadwal Acuan WIB - Lubuklinggau</h3>
+                    <div class="jadwal-list">
+                        <div>Subuh: <strong>04:54</strong></div>
+                        <div>Zuhur: <strong>12:14</strong></div>
+                        <div>Ashar: <strong>15:24</strong></div>
+                        <div>Maghrib: <strong>18:17</strong></div>
+                        <div>Isya: <strong>19:25</strong></div>
+                    </div>
+                </div>
+                <form id="surveiForm">
+                    <div class="input-group">
+                        <label for="subuh">Subuh</label>
+                        <input type="time" id="subuh" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="zuhur">Zuhur</label>
+                        <input type="time" id="zuhur" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="ashar">Ashar</label>
+                        <input type="time" id="ashar" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="maghrib">Maghrib</label>
+                        <input type="time" id="maghrib" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="isya">Isya</label>
+                        <input type="time" id="isya" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-calculator"></i> Hitung Hasil Survei
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Page 3: Hasil -->
+        <div id="page3" class="page">
+            <div class="card">
+                <h1 id="hasilTitle"><i class="fas fa-chart-pie"></i> Hasil Survei</h1>
+                <div class="persentase-container">
+                    <div class="persentase" id="persentase">0%</div>
+                    <div class="keterangan" id="keterangan"></div>
+                </div>
+                <div class="rincian">
+                    <h3>Rincian:</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="label">Tepat Waktu</span>
+                            <span class="value" id="tepat">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Terlambat</span>
+                            <span class="value" id="terlambat">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Sangat Terlambat</span>
+                            <span class="value" id="sangatTerlambat">0</span>
+                        </div>
+                    </div>
+                </div>
+                <canvas id="pieChart" width="300" height="300"></canvas>
+                <button id="ulangiBtn" class="btn-primary">
+                    <i class="fas fa-redo"></i> Ulangi Survei
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
